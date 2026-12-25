@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,3 +14,5 @@ jobs:
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: KlipYT-apk, path: app/build/outputs/apk/debug/*.apk }
+      - run: gh release upload v1.0.0 app/build/outputs/apk/debug/app-debug.apk --clobber
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
